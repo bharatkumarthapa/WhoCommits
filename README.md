@@ -1,4 +1,4 @@
-# WhoCommits: Commiting for the Sake of Committing
+# WhoCommits: Committing for the Fun of It!
 Hello there,
 Welcome to **WhoCommits**!
 
