@@ -1,5 +1,5 @@
 # WhoCommits: Commiting for the Sake of Committing
-
+Hello there,
 Welcome to **WhoCommits**!
 
 I'm **Bharat**, and this repository exists for no reason other than to automate commits because sometimes, you just have to commit... for *no reason at all*.
