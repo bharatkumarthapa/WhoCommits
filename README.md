@@ -1,11 +1,21 @@
-# WhoCommits: Committing for the Fun of It!
-Hello there,
-Welcome to **WhoCommits**!
+# Daily Tech Spark
 
-I'm **Bharat**, and this repository exists for no reason other than to automate commits because sometimes, It’s just a collection of random commits, happening without rhyme or reason.
+Hello there, and welcome to **Daily Tech Spark**!
 
-There’s no project here, no code, no purpose—just random commits happening because, well, why not? If you’ve made it this far and are reading this, congratulations! You've just utilized a few seconds of your life to engage with something that literally does *nothing*.
+I made this little repo for fun. Every day it picks a coding joke, a few words of encouragement, or a digital security tip and gives it a commit of its own. Somewhere along the way, telling jokes became a scheduled job.
 
-Enjoy the randomness,  
-**Bharat**
+## How it works
 
+1. GitHub Actions is scheduled to wake up at 06:17 UTC every day.
+2. A Python script picks the day's spark from a curated collection and saves it as `posts/YYYY-MM-DD.md`.
+3. The workflow commits the post to the default branch. You can browse the whole collection of past sparks in [`posts/`](posts/).
+
+## Random thoughts
+
+- My most reliable debugging tool is getting halfway through explaining the bug to someone else.
+- I wonder how many folders named `final_final` are quietly holding the world together.
+- A good commit message is a small kindness to whoever gets paged at 2 a.m. Sometimes that person is me.
+
+If you've ever spent an afternoon automating a ten-second task, welcome. You're among friends.
+
+Enjoy the sparks!
