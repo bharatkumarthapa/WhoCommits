@@ -45,7 +45,7 @@ def main():
     day_number = today.toordinal()
     category, message = POSTS[day_number % len(POSTS)]
     post_content = (
-        f"# Daily Tech Spark — {today.isoformat()}\n\n"
+        f"# Whocommit — {today.isoformat()}\n\n"
         f"**{category}**\n\n"
         f"> {message}\n"
     )
