@@ -21,7 +21,7 @@ jobs:
           python-version: "3.x"
 
       - name: Generate today's post
-        run: python scripts/generate_daily_post.py
+        run: python scripts/generate_daily_post.py > "$RUNNER_TEMP/daily-message.txt"
 
       - name: Commit and push today's post
         run: |
@@ -32,5 +32,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Publish daily tech spark"
+          git commit -F "$RUNNER_TEMP/daily-message.txt"
           git push

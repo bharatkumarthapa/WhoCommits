@@ -54,6 +54,8 @@ def main():
     (POSTS_PATH / f"{today.isoformat()}.md").write_text(
         post_content, encoding="utf-8"
     )
+    return message
+
 
 if __name__ == "__main__":
-    main()
+    print(main())
