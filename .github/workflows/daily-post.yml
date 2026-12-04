@@ -2,7 +2,7 @@ name: Publish daily tech spark
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "14 18 * * *"
   workflow_dispatch:
 
 permissions:

@@ -6,7 +6,7 @@ I made this little repo for fun. Every day it picks a coding joke, a few words o
 
 ## How it works
 
-1. GitHub Actions is scheduled to wake up at 06:17 UTC every day.
+1. GitHub Actions is scheduled to wake up at 11:59 PM Nepal time (18:14 UTC) every day.
 2. A Python script picks the day's spark from a curated collection and saves it as `posts/YYYY-MM-DD.md`.
 3. The workflow commits the post to the default branch. You can browse the whole collection of past sparks in [`posts/`](posts/).
 
