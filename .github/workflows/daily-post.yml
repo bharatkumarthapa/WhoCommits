@@ -32,5 +32,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Publish daily tech spark"
+          git commit -m "Hey! What's up?"
           git push
