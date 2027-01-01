@@ -1,21 +1,44 @@
-# WhoCommits
+# WhoCommits 🌙
 
-Hello there, and welcome to **WhoCommits**!
+**Who commits code while I'm asleep in Nepal?**
 
-I made this little repo for fun. Every day it picks a coding joke, a few words of encouragement, or a digital security tip and gives it a commit of its own. Somewhere along the way, telling jokes became a scheduled job.
+A Python script. I gave it the night shift.
 
-## How it works
+Every night, GitHub Actions picks a coding joke, a little encouragement, or a security tip. The whole post fits in a commit message, so you can read this project with `git log --oneline`.
 
-1. GitHub Actions is scheduled to wake up at 11:59 PM Nepal time (18:14 UTC) every day.
-2. A Python script picks the day's spark from a curated collection and saves it in `posts/` using the date as the filename, like [2026-12-04.md](posts/2026-12-04.md).
-3. The workflow uses the spark itself as the commit message. Read the latest one in the [commit history](https://github.com/bharatkumarthapa/WhoCommits/commits/main/) or browse the [dated posts](posts/).
+[Read the latest commits](https://github.com/bharatkumarthapa/WhoCommits/commits/main/) · [Browse the archive](posts/) · [Check the night shift](https://github.com/bharatkumarthapa/WhoCommits/actions/workflows/daily-post.yml)
 
-## Random thoughts
+## Three nights in December
 
-- My most reliable debugging tool is getting halfway through explaining the bug to someone else.
-- I wonder how many folders named `final_final` are quietly holding the world together.
-- A good commit message is a small kindness to whoever gets paged at 2 a.m. Sometimes that person is me.
+> The real final boss was a missing environment variable.
 
-If you've ever spent an afternoon automating a ten-second task, welcome. You're among friends.
+[December 7](posts/2026-12-07.md) · Engineering
 
-Enjoy the sparks!
+> Backups are like seatbelts: best set up before you need them.
+
+[December 4](posts/2026-12-04.md) · Security
+
+> Progress on a first code review can be as small as crossing one bad guess off the list.
+
+[December 30](posts/2026-12-30.md) · Motivation
+
+## Behind the commits
+
+The goal is one post a day between **11 PM and 4 AM in Nepal**. GitHub can start scheduled jobs late. You can see the exact triggers in the [workflow](.github/workflows/daily-post.yml).
+
+The [Python script](scripts/generate_daily_post.py) uses the Nepal date to pick one of 3,127 messages and save it as `posts/YYYY-MM-DD.md`. If today's file already exists, the script leaves it alone. That gives the night shift a chance to try again without posting twice.
+
+## Try it locally
+
+With Python 3 installed, run these from the repository root.
+
+```sh
+python -m unittest discover -s tests
+python scripts/generate_daily_post.py
+```
+
+The second command writes today's post locally. You decide whether to commit it.
+
+---
+
+Built for fun in Nepal 🇳🇵. If you catch me committing at 2 AM, I have an alibi.

@@ -1,9 +1,10 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_PATH = ROOT / "posts"
+NEPAL_TIME = timezone(timedelta(hours=5, minutes=45))
 
 POSTS = [
     ("Engineering", "Me: I'll just make one small change.  |  The test suite: Allow me to introduce myself."),
@@ -3136,8 +3137,11 @@ POSTS = [
 ]
 
 
-def main():
-    today = datetime.now(timezone.utc).date()
+def main(now=None):
+    today = (now or datetime.now(timezone.utc)).astimezone(NEPAL_TIME).date()
+    path = POSTS_PATH / f"{today.isoformat()}.md"
+    if path.exists():
+        return f"Already published for {today}."
     day_number = today.toordinal()
     category, message = POSTS[day_number % len(POSTS)]
     post_content = (
@@ -3147,9 +3151,7 @@ def main():
     )
 
     POSTS_PATH.mkdir(exist_ok=True)
-    (POSTS_PATH / f"{today.isoformat()}.md").write_text(
-        post_content, encoding="utf-8"
-    )
+    path.write_text(post_content, encoding="utf-8")
     return message
 
 
